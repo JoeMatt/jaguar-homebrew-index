@@ -1,0 +1,43 @@
+{
+  "slug": "example-dev",
+  "displayName": "Example Dev",
+  "bio": "Placeholder publisher that shows the file format. Delete before launch.",
+  "avatarURL": "",
+  "links": [
+    { "label": "Website", "url": "https://example.com" }
+  ],
+  "accounts": [
+    {
+      "platform": "github",
+      "account": "example-dev",
+      "url": "https://github.com/example-dev",
+      "proof": {
+        "method": "repo-file",
+        "location": "https://github.com/example-dev/jag-demo",
+        "token": "jhi-verify-1",
+        "issue": 1,
+        "verifiedAt": "2026-12-15",
+        "lastCheckedAt": "2026-12-15",
+        "status": "verified",
+        "failCount": 0
+      }
+    },
+    {
+      "platform": "itch",
+      "account": "example-dev",
+      "url": "https://example-dev.itch.io",
+      "proof": {
+        "method": "page-token",
+        "location": "https://example-dev.itch.io/jag-demo",
+        "token": "jhi-verify-1",
+        "issue": 1,
+        "verifiedAt": "2026-12-15",
+        "lastCheckedAt": "2026-12-15",
+        "status": "verified",
+        "failCount": 0
+      }
+    }
+  ],
+  "hidden": false,
+  "addedAt": "2026-12-15"
+}

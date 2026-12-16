@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benchmark.schema.json",
+  "title": "Jaguar Homebrew Index benchmark sidecar (benchmarks/<publisher>/<slug>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entry", "updatedAt", "runs"],
+  "properties": {
+    "entry": { "type": "string", "maxLength": 129, "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$" },
+    "updatedAt": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "runs": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/run" } }
+  },
+  "$defs": {
+    "fps": { "type": "number", "minimum": 0, "maximum": 1000000 },
+    "gameFps": { "type": "number", "minimum": 0, "maximum": 240 },
+    "ms": { "type": "number", "minimum": 0, "maximum": 1000000 },
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "chip": { "enum": ["m68k", "gpu", "dsp", "blitter", "op"] },
+    "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+-]*$" },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "variant", "sha256", "measuredAt", "source", "emulator"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$" },
+        "variant": { "type": "string", "maxLength": 32, "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$" },
+        "sha256": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$" },
+        "measuredAt": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "source": { "enum": ["ci", "hardware"] },
+        "sample": { "type": "boolean" },
+        "emulator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "$ref": "#/$defs/label" },
+            "version": { "$ref": "#/$defs/label" },
+            "commit": { "type": "string", "maxLength": 40, "pattern": "^[0-9a-f]{7,40}$" }
+          }
+        },
+        "runner": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "os": { "$ref": "#/$defs/label" },
+            "cpu": { "$ref": "#/$defs/label" }
+          }
+        },
+        "video": { "enum": ["ntsc", "pal"] },
+        "frames": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+        "gameFps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["avg"],
+          "properties": { "avg": { "$ref": "#/$defs/gameFps" }, "min": { "$ref": "#/$defs/gameFps" } }
+        },
+        "hostFps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["avg"],
+          "properties": { "avg": { "$ref": "#/$defs/fps" } }
+        },
+        "frameTimeMs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["avg"],
+          "properties": {
+            "avg": { "$ref": "#/$defs/ms" },
+            "p50": { "$ref": "#/$defs/ms" },
+            "p95": { "$ref": "#/$defs/ms" },
+            "p99": { "$ref": "#/$defs/ms" },
+            "max": { "$ref": "#/$defs/ms" }
+          }
+        },
+        "busContention": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "m68k": { "$ref": "#/$defs/share" },
+            "gpu": { "$ref": "#/$defs/share" },
+            "dsp": { "$ref": "#/$defs/share" },
+            "blitter": { "$ref": "#/$defs/share" },
+            "op": { "$ref": "#/$defs/share" }
+          }
+        },
+        "bottleneck": { "$ref": "#/$defs/chip" }
+      }
+    }
+  }
+}

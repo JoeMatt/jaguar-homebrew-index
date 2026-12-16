@@ -1,0 +1,53 @@
+name: Add a release
+description: Add a new version to an entry you already published in the index
+title: "[Release] "
+labels: ["release-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Add a release to an existing entry
+
+        Open this from a GitHub account that is verified for the entry's publisher (add one with the "Claim a publisher profile" form).
+        **Everything you enter here is public.** A bot opens a pull request; a human maintainer merges it.
+  - type: input
+    id: entry_id
+    attributes:
+      label: Entry id
+      description: "`publisher/slug`, as shown on the entry page."
+      placeholder: "jane-coder/star-raid"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Release date
+      description: YYYY-MM-DD. Leave empty for today.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Release notes
+      description: Plain text. What changed.
+    validations:
+      required: false
+  - type: textarea
+    id: assets
+    attributes:
+      label: Assets
+      description: |
+        One per line: `variant | label | URL | sha256 (optional)`. A landing page (itch.io, Patreon, a shop) is fine and needs no checksum.
+        If the download is not free, add a fifth column: `name-your-price`, `paid` or `patron`.
+      placeholder: |
+        ntsc | NTSC cartridge ROM | https://github.com/yourname/your-game/releases/download/v1.1.0/game-ntsc.j64
+      render: text
+    validations:
+      required: true

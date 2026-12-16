@@ -1,0 +1,42 @@
+name: Remove an entry
+description: Ask for an entry or a publisher profile to be taken out of the index
+title: "[Removal] "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Publishers can remove their own entries at any time. **Everything you enter here is public.**
+        Open this from a GitHub account verified for the publisher and a maintainer removes it without further questions.
+        The index hosts no files, so removal here only takes the link out of the index and its feeds.
+  - type: input
+    id: entry_id
+    attributes:
+      label: Entry or publisher to remove
+      description: "`publisher/slug`, or the publisher slug to remove a whole profile."
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who is asking
+      options:
+        - I am the publisher
+        - I hold rights in this work
+        - Someone else
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: Optional for publishers. Rights holders, please say which work is yours and how to confirm it.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand the removal is recorded publicly in this repository's history
+          required: true

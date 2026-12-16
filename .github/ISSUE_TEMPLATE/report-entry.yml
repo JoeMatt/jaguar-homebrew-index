@@ -1,0 +1,37 @@
+name: Report an entry
+description: A dead link, a checksum that does not match, wrong details, or something that should not be listed
+title: "[Report] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everything you enter here is public.** For anything sensitive, do not post details here; say so and a maintainer will contact you.
+        A maintainer reviews every report. Nothing is removed automatically.
+  - type: input
+    id: entry_id
+    attributes:
+      label: Reported entry
+      description: "`publisher/slug`, or the URL of the entry page."
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Broken or changed link
+        - Checksum does not match the file
+        - Wrong or outdated details
+        - Not the publisher's own work
+        - Harmful file
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, and links that show it.
+    validations:
+      required: true

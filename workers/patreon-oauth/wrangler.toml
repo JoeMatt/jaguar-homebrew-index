@@ -1,0 +1,19 @@
+# "Sign in with Patreon" ownership proof for the Jaguar homebrew index.
+# No KV, D1, R2, queues or other bindings on purpose: this Worker stores nothing.
+name = "jaguar-homebrew-patreon-oauth"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Plain (non-secret) settings. Replace the placeholders before deploying.
+[vars]
+# Public site, used only for the "back to the index" link.
+SITE_URL = "https://jaguar-homebrew.example"
+# Must match, character for character, a redirect URI registered on the Patreon OAuth client.
+PATREON_REDIRECT_URI = "https://jaguar-homebrew-patreon-oauth.YOUR-SUBDOMAIN.workers.dev/callback"
+
+# Secrets are NOT kept in this file. Set each one with `npx wrangler secret put <NAME>`:
+#   PATREON_CLIENT_ID      - Client ID of the Patreon OAuth client
+#   PATREON_CLIENT_SECRET  - Client Secret of the Patreon OAuth client
+#   ATTESTATION_SECRET     - random string, 32+ characters (e.g. `openssl rand -base64 48`);
+#                            the same value must be the GitHub Actions secret ATTESTATION_SECRET
+# Do not add account ids, tokens or real secret values here.

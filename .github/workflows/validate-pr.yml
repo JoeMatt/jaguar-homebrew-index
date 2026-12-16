@@ -1,0 +1,45 @@
+name: Validate pull request
+
+# Runs on pull_request (never pull_request_target): code from a fork runs with a read-only token and no secrets.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate data files
+        run: python3 scripts/validate.py
+
+      - name: Check links and checksums of changed entries
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git diff --name-only --diff-filter=AMR "$BASE_SHA"...HEAD -- 'entries/*/*.json')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No entry files changed."
+            exit 0
+          fi
+          printf 'Checking %s\n' "${files[@]}"
+          python3 scripts/check_links.py "${files[@]}"

@@ -1,0 +1,48 @@
+name: Deploy site
+
+# Rebuilds the static site and feeds from the merged data and publishes dist/ to Cloudflare Pages.
+# Needs: vars.SITE_URL, vars.CF_PAGES_PROJECT, secrets.CLOUDFLARE_API_TOKEN, secrets.CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Skipped until the repository variable CF_PAGES_PROJECT is set, so a fresh repo does not fail on push.
+    if: vars.CF_PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate data files
+        run: python3 scripts/validate.py
+
+      - name: Build catalog, feeds and site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python3 scripts/build_catalog.py && python3 scripts/generate_feeds.py && python3 scripts/build_site.py
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }}

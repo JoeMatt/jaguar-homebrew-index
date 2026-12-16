@@ -1,0 +1,204 @@
+name: Submit an entry
+description: List a Jaguar homebrew project that you host yourself (the index stores links and checksums, never files)
+title: "[Entry] "
+labels: ["entry-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Submit a Jaguar homebrew entry
+
+        The index only **links** to files you host (GitHub/Codeberg releases, itch.io, Patreon, your own site) and records their checksums.
+        **Everything you enter here is public.** A bot checks the form and opens a pull request; a human maintainer reviews and merges it.
+
+        **Proving the project is yours** (the "Project URL" below is what gets verified):
+        - Open this issue from the GitHub account that owns the repository: verified automatically, nothing else to do.
+        - Otherwise, after submitting, note this issue's number `N` and do one of:
+          - commit a file named `.jaguar-homebrew-index` containing `jhi-verify-N` to the repository root (GitHub or Codeberg),
+          - put the text `jhi-verify-N` on your itch.io page,
+          - publish it at `https://your-site/.well-known/jaguar-homebrew-index.txt`,
+          - or paste a Patreon attestation in the field below,
+
+          then comment `/verify` on the issue. The bot replies with the exact text to use.
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher display name
+      description: The name shown as the publisher (you or your group). If your GitHub account already has a publisher profile, that profile is used.
+      placeholder: "Jane Coder"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: "Star Raid"
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: One-line summary
+      description: Plain text, up to 200 characters.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Plain text. What it is, what hardware it needs, anything players should know.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [game, demo, utility, port, hack, prototype, tool]
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options: [released, beta, wip]
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: Pick the licence the release is published under. Choose "Other" and name it below when yours is not listed.
+      options:
+        - MIT
+        - BSD-3-Clause
+        - Apache-2.0
+        - GPL-3.0-or-later
+        - CC-BY-4.0
+        - CC-BY-NC-4.0
+        - CC0-1.0
+        - Freeware (free to download, all rights reserved)
+        - Proprietary (paid or closed)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: license_other
+    attributes:
+      label: Other licence
+      description: Only when you picked "Other" above. An SPDX id if there is one (for example Zlib or MPL-2.0), otherwise a short name.
+      placeholder: "Zlib"
+    validations:
+      required: false
+  - type: dropdown
+    id: tested_on
+    attributes:
+      label: Tested on
+      description: Where the release has been run.
+      options:
+        - Real Jaguar
+        - Emulator
+        - Both
+        - Not tested yet
+    validations:
+      required: true
+  - type: input
+    id: project_url
+    attributes:
+      label: Project URL
+      description: Your GitHub/Codeberg repository, itch.io page, Patreon page or own site. Ownership of this URL is what gets verified.
+      placeholder: "https://github.com/yourname/your-game"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Release date
+      description: YYYY-MM-DD. Leave empty for today.
+      placeholder: "2026-12-01"
+    validations:
+      required: false
+  - type: textarea
+    id: assets
+    attributes:
+      label: Assets
+      description: |
+        One per line: `variant | label | URL | sha256 (optional)`. Variant is a short tag such as ntsc, pal, cart, cd, jaggd, skunkboard.
+        A direct file link (.j64 .jag .rom .abs .cof .bin .cdi .cue .iso .zip .7z) is downloaded once to record its checksum and size.
+        A landing page (itch.io, Patreon, a shop) is fine too and needs no checksum. If the download is not free, add a fifth column: `name-your-price`, `paid` or `patron`.
+      placeholder: |
+        ntsc | NTSC cartridge ROM | https://github.com/yourname/your-game/releases/download/v1.0.0/game-ntsc.j64
+        cd | Jaguar CD image | https://yourname.itch.io/your-game | | name-your-price
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: media
+    attributes:
+      label: Media
+      description: What the release runs from.
+      options:
+        - label: rom (cartridge, flash cart or uploaded ROM)
+        - label: cd (Jaguar CD image)
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Provenance
+      description: Is this original work, or based on something else?
+      options: [original, port, hack, conversion]
+    validations:
+      required: true
+  - type: input
+    id: port_of
+    attributes:
+      label: Port of
+      description: For a port, hack or conversion, name the original work and who holds its rights.
+    validations:
+      required: false
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI assistance
+      description: How much of the code or art was made with generative AI tools.
+      options: [none, some, substantial, undisclosed]
+    validations:
+      required: true
+  - type: input
+    id: attestation
+    attributes:
+      label: Patreon attestation
+      description: Only when the Project URL is a Patreon page. Paste the text from the Patreon verification page (it starts with `jhi1.`).
+    validations:
+      required: false
+  - type: checkboxes
+    id: content
+    attributes:
+      label: Content rules
+      description: Both must be true for an entry to be listed.
+      options:
+        - label: Contains no Atari BIOS or boot ROM code
+          required: true
+        - label: Contains no data from commercial games (no ripped graphics, sound or code)
+          required: true
+  - type: checkboxes
+    id: benchmark
+    attributes:
+      label: Benchmarks
+      description: Optional. Only free, direct downloads are ever measured.
+      options:
+        - label: OK to run my free ROM headless in CI to publish benchmark numbers (downloaded, run, discarded; never re-hosted)
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I am the author or publish this with the author's permission
+          required: true
+        - label: I understand the index only links to files I host and I can remove my entry at any time
+          required: true

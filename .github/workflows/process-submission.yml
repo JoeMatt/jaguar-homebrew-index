@@ -1,0 +1,149 @@
+name: Process submission
+
+# Issue text is attacker-controlled. Nothing from github.event.* is interpolated into a run: script;
+# values travel through env: and are read as data. This workflow never merges anything: it opens a
+# pull request that a maintainer reviews.
+#
+# Repository setup: Settings -> Actions -> General -> "Allow GitHub Actions to create and approve pull
+# requests" must be on. Pull requests opened with GITHUB_TOKEN do not start other workflows, so
+# validate-pr.yml runs when a maintainer pushes to or re-opens the pull request (or swap in a GitHub App
+# token for the push and `gh pr create` steps).
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  process:
+    if: >-
+      github.event.issue.state == 'open' &&
+      github.event.issue.pull_request == null &&
+      (contains(github.event.issue.labels.*.name, 'entry-submission') ||
+       contains(github.event.issue.labels.*.name, 'release-submission') ||
+       contains(github.event.issue.body, '### Project URL') ||
+       contains(github.event.issue.body, '### Entry id')) &&
+      (github.event_name == 'issues' ||
+       startsWith(github.event.comment.body, '/verify') ||
+       startsWith(github.event.comment.body, '/approve'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: submission-issue-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      SCRIPT: scripts/process_submission.py
+      PR_LABEL: entry-submission
+      COMMIT_PREFIX: "Add submission from issue"
+    steps:
+      - name: Decide whether to run
+        id: gate
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const payload = context.payload;
+            const issue = payload.issue;
+            let go = false;
+            let approvedBy = '';
+            if (context.eventName === 'issues') {
+              // Only the author's own edits re-run the bot.
+              go = payload.action === 'opened' || payload.sender.login === issue.user.login;
+            } else {
+              const body = (payload.comment.body || '').trim();
+              const commenter = payload.comment.user.login;
+              if (body === '/verify') {
+                go = commenter === issue.user.login;
+              } else if (body === '/approve') {
+                try {
+                  const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                    owner: context.repo.owner, repo: context.repo.repo, username: commenter,
+                  });
+                  if (['admin', 'write'].includes(data.permission)) {
+                    go = true;
+                    approvedBy = commenter;
+                  }
+                } catch (error) {
+                  core.info(`permission lookup failed: ${error.message}`);
+                }
+              }
+            }
+            core.setOutput('go', String(go));
+            core.setOutput('approved_by', approvedBy);
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Process the form
+        id: process
+        if: steps.gate.outputs.go == 'true'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          APPROVED_BY: ${{ steps.gate.outputs.approved_by }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ATTESTATION_SECRET: ${{ secrets.ATTESTATION_SECRET }}
+        run: |
+          export REPORT_PATH="$RUNNER_TEMP/report.md"
+          python3 "$SCRIPT"
+
+      - name: Open or update the pull request
+        if: steps.gate.outputs.go == 'true' && steps.process.outputs.status == 'ok'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ steps.process.outputs.branch }}
+          PR_TITLE: ${{ steps.process.outputs.title }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/report.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -- publishers entries
+          if git diff --cached --quiet; then
+            { echo "Nothing changed compared with the current index, so no pull request was opened."; echo; cat "$report"; } > "$RUNNER_TEMP/comment.md"
+            gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+            exit 0
+          fi
+          git commit -m "$COMMIT_PREFIX #$ISSUE_NUMBER"
+          git push --force origin "$BRANCH"
+          { cat "$report"; printf '\nCloses #%s\n' "$ISSUE_NUMBER"; } > "$RUNNER_TEMP/pr-body.md"
+          if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')" != "0" ]; then
+            gh pr edit "$BRANCH" --title "$PR_TITLE" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr create --head "$BRANCH" --base "$BASE" --title "$PR_TITLE" --body-file "$RUNNER_TEMP/pr-body.md"
+          fi
+          gh pr edit "$BRANCH" --add-label "$PR_LABEL" || true
+          pr_url="$(gh pr view "$BRANCH" --json url --jq .url)"
+          printf 'Thanks! The checks passed and a pull request is open for a maintainer to review: %s\n\nEditing this issue updates the pull request.\n' "$pr_url" > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          gh issue edit "$ISSUE_NUMBER" --remove-label needs-info || true
+
+      - name: Reply with what is missing
+        if: steps.gate.outputs.go == 'true' && steps.process.outputs.status != 'ok' && steps.process.outputs.status != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ steps.process.outputs.status }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/report.md"
+          gh issue edit "$ISSUE_NUMBER" --add-label "$STATUS" || true
+
+      - name: Comment on failure
+        if: failure() && steps.gate.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "The submission bot hit an error while processing this issue. A maintainer will take a look; you can also edit the issue to retry."

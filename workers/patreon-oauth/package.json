@@ -1,0 +1,10 @@
+{
+  "name": "jaguar-homebrew-patreon-oauth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sign in with Patreon ownership proof for the Jaguar homebrew index (stateless Cloudflare Worker).",
+  "scripts": {
+    "test": "node --test"
+  }
+}

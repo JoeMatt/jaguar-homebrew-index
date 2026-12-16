@@ -1,0 +1,23 @@
+{
+  "entry": "example-dev/jag-demo",
+  "updatedAt": "2026-12-15",
+  "runs": [
+    {
+      "version": "1.1.0",
+      "variant": "ntsc",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+      "measuredAt": "2026-12-15T04:00:00Z",
+      "source": "ci",
+      "sample": true,
+      "emulator": { "name": "virtualjaguar-libretro", "version": "3.16.0", "commit": "abc1234" },
+      "runner": { "os": "ubuntu-24.04", "cpu": "x86_64" },
+      "video": "ntsc",
+      "frames": 3600,
+      "gameFps": { "avg": 30.0, "min": 20.0 },
+      "hostFps": { "avg": 412.3 },
+      "frameTimeMs": { "avg": 2.4, "p50": 2.3, "p95": 3.1, "p99": 4.0, "max": 9.8 },
+      "busContention": { "m68k": 0.31, "gpu": 0.42, "dsp": 0.08, "blitter": 0.15, "op": 0.04 },
+      "bottleneck": "gpu"
+    }
+  ]
+}

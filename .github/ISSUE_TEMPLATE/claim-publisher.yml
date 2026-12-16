@@ -1,0 +1,61 @@
+name: Claim a publisher profile
+description: Create your publisher profile, or add another verified account (GitHub, Codeberg, itch.io, Patreon, own site) to it
+title: "[Publisher] "
+labels: ["publisher-claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Claim a publisher profile
+
+        **Everything you enter here is public.** Each account URL is verified on its own; ones that cannot be verified are left out.
+
+        After submitting, note this issue's number `N`, then for each account:
+        - GitHub: opening this issue from the account that owns the repository is enough. Otherwise (and for Codeberg) commit a file `.jaguar-homebrew-index` containing `jhi-verify-N` to the repository root, and list the repository URL below.
+        - itch.io: put the text `jhi-verify-N` on your profile or game page.
+        - Own site: publish `jhi-verify-N` at `https://your-site/.well-known/jaguar-homebrew-index.txt`.
+        - Patreon: paste the attestation from the Patreon verification page below.
+
+        Then comment `/verify`. The bot replies with the exact text to use.
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher display name
+      placeholder: "Jane Coder"
+    validations:
+      required: true
+  - type: textarea
+    id: bio
+    attributes:
+      label: Bio
+      description: Plain text, up to 500 characters.
+    validations:
+      required: false
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: "One per line: `Label | https://...`. Shown on your profile; not verified."
+      placeholder: |
+        Website | https://jane.example
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: accounts
+    attributes:
+      label: Account URLs
+      description: One per line. A repository URL for GitHub/Codeberg, your itch.io page, your Patreon page, or your site.
+      placeholder: |
+        https://github.com/yourname/your-game
+        https://yourname.itch.io
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: attestation
+    attributes:
+      label: Patreon attestation
+      description: Only for a Patreon account. Paste the text from the Patreon verification page (it starts with `jhi1.`).
+    validations:
+      required: false

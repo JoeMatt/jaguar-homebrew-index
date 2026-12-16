@@ -1,0 +1,141 @@
+name: Benchmarks
+
+# Runs eligible ROMs headless through the Virtual Jaguar runner and records the numbers in
+# benchmarks/<publisher>/<slug>.json. Two jobs on purpose: `measure` executes third-party ROMs and has a
+# read-only token and no secrets; `publish` never runs a ROM, re-validates the results as untrusted input
+# and opens one pull request. Nothing is merged automatically. See specs/BENCHMARKS.md.
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: "Entry id to measure (publisher/slug). Empty = every eligible entry."
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "entries/**"
+  schedule:
+    - cron: "41 5 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: benchmarks
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    # Skipped cleanly (and `publish` with it) until the repository variable BENCH_CMD is set.
+    if: vars.BENCH_CMD != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check out Virtual Jaguar
+        uses: actions/checkout@v4
+        with:
+          repository: libretro/virtualjaguar-libretro
+          ref: ${{ vars.VJ_REF }}
+          path: vj
+          persist-credentials: false
+
+      # ---- PLACEHOLDER ------------------------------------------------------------------------------
+      - name: Build the Virtual Jaguar headless runner
+        id: vj
+        run: |
+          set -euo pipefail
+          echo "commit=$(git -C vj rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+          # TODO: build commands. The headless runner and its per-chip profiler flags come from the
+          # profiler pull request (still a draft), so nothing is built here yet. Expected shape:
+          #   make -C vj -j"$(nproc)"                      # libretro core (virtualjaguar_libretro.so)
+          #   <build or install the CLI / thin wrapper that loads the core headless>
+          # Then set the repository variable BENCH_CMD to the command line, with the placeholders
+          # {rom}, {frames} and {video}; it must print one JSON object on stdout (specs/BENCHMARKS.md).
+      # -----------------------------------------------------------------------------------------------
+
+      - name: Measure
+        env:
+          BENCH_CMD: ${{ vars.BENCH_CMD }}
+          BENCH_EMULATOR_NAME: virtualjaguar-libretro
+          BENCH_EMULATOR_COMMIT: ${{ steps.vj.outputs.commit }}
+          BENCH_RUNNER_OS: ubuntu-24.04
+          ENTRY: ${{ inputs.entry }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ENTRY:-}" ]; then
+            set -- --entry "$ENTRY"
+          elif [ "$EVENT" = "push" ]; then
+            set -- --all --skip-measured
+          else
+            set -- --all
+          fi
+          python3 scripts/run_benchmarks.py --measure "$@" --out "$RUNNER_TEMP/bench" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: ${{ runner.temp }}/bench
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BRANCH: benchmarks/update
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-results
+          path: ${{ runner.temp }}/bench
+
+      # The artifact comes from the job that ran third-party ROMs: it is data, never code. Ingest keeps
+      # only schema-valid runs that match an eligible file of an existing entry, and writes its own report
+      # (the artifact's report.md is not used as the pull request body).
+      - name: Validate and merge the results
+        id: ingest
+        run: python3 scripts/run_benchmarks.py --ingest "$RUNNER_TEMP/bench" --report "$RUNNER_TEMP/report.md"
+
+      - name: Open or update the pull request
+        if: steps.ingest.outputs.changed == 'true'
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -- benchmarks
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Benchmarks: update measured results"
+          git push --force origin "$BRANCH"
+          if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')" != "0" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr create --head "$BRANCH" --base "$BASE" --title "Benchmarks: update measured results" --body-file "$RUNNER_TEMP/report.md"
+          fi

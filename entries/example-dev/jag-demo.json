@@ -1,0 +1,107 @@
+{
+  "id": "example-dev/jag-demo",
+  "slug": "jag-demo",
+  "publisher": "example-dev",
+  "title": "Jag Demo",
+  "summary": "Placeholder entry that shows releases, build variants and mixed sources.",
+  "description": "A made-up demo used as a fixture. It has two releases; the newest ships NTSC and PAL cartridge ROMs from GitHub Releases plus a pay-what-you-want CD image that lives on itch.io.",
+  "kind": "demo",
+  "status": "released",
+  "authors": ["Example Dev"],
+  "license": "MIT",
+  "sourceAvailable": true,
+  "homepageURL": "https://example.com/jag-demo",
+  "sources": [
+    { "platform": "github", "url": "https://github.com/example-dev/jag-demo", "primary": true },
+    { "platform": "itch", "url": "https://example-dev.itch.io/jag-demo" }
+  ],
+  "hardware": {
+    "media": ["rom", "cd"],
+    "requires": [],
+    "optional": ["memory-track"],
+    "players": { "min": 1, "max": 2 },
+    "video": ["ntsc", "pal"]
+  },
+  "tags": ["demo", "fixture"],
+  "media": {
+    "iconURL": "",
+    "boxartURL": "",
+    "screenshotURLs": [],
+    "videoURL": ""
+  },
+  "provenance": {
+    "type": "original",
+    "portOf": "",
+    "aiAssisted": "none",
+    "rightsStatement": "All code and art are the publisher's own work.",
+    "notes": ""
+  },
+  "releases": [
+    {
+      "version": "1.1.0",
+      "date": "2026-11-20",
+      "channel": "stable",
+      "notes": "Adds PAL build and a CD image.",
+      "notesURL": "https://github.com/example-dev/jag-demo/releases/tag/v1.1.0",
+      "sourceURL": "https://github.com/example-dev/jag-demo/releases/tag/v1.1.0",
+      "assets": [
+        {
+          "variant": "ntsc",
+          "label": "NTSC cartridge ROM",
+          "format": "j64",
+          "platform": "github",
+          "downloadURL": "https://github.com/example-dev/jag-demo/releases/download/v1.1.0/jag-demo-ntsc.j64",
+          "direct": true,
+          "access": "free",
+          "fileSize": 2097152,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "variant": "pal",
+          "label": "PAL cartridge ROM",
+          "format": "j64",
+          "platform": "github",
+          "downloadURL": "https://github.com/example-dev/jag-demo/releases/download/v1.1.0/jag-demo-pal.j64",
+          "direct": true,
+          "access": "free",
+          "fileSize": 2097152,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+        },
+        {
+          "variant": "cd",
+          "label": "Jaguar CD image (pay what you want)",
+          "format": "cdi",
+          "platform": "itch",
+          "downloadURL": "https://example-dev.itch.io/jag-demo",
+          "direct": false,
+          "access": "name-your-price"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-10-01",
+      "channel": "stable",
+      "notes": "First release.",
+      "notesURL": "",
+      "sourceURL": "https://github.com/example-dev/jag-demo/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "variant": "ntsc",
+          "label": "NTSC cartridge ROM",
+          "format": "j64",
+          "platform": "github",
+          "downloadURL": "https://github.com/example-dev/jag-demo/releases/download/v1.0.0/jag-demo.j64",
+          "direct": true,
+          "access": "free",
+          "fileSize": 2097152,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+        }
+      ]
+    }
+  ],
+  "addedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "submittedBy": "example-dev",
+  "issue": 1
+}

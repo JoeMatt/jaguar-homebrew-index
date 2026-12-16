@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "entry.schema.json",
+  "title": "Jaguar Homebrew Index entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "slug", "publisher", "title", "summary", "kind", "status", "releases", "addedAt", "updatedAt"],
+  "properties": {
+    "id": { "type": "string", "maxLength": 129, "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$" },
+    "slug": { "$ref": "#/$defs/slug" },
+    "publisher": { "$ref": "#/$defs/slug" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "description": { "type": "string", "maxLength": 5000 },
+    "kind": { "enum": ["game", "demo", "utility", "port", "hack", "prototype", "tool"] },
+    "status": { "enum": ["released", "beta", "wip", "abandoned"] },
+    "authors": { "type": "array", "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 80 } },
+    "license": { "type": "string", "maxLength": 80 },
+    "sourceAvailable": { "type": "boolean" },
+    "homepageURL": { "$ref": "#/$defs/optionalURL" },
+    "sources": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "url"],
+        "properties": {
+          "platform": { "$ref": "#/$defs/platform" },
+          "url": { "$ref": "#/$defs/url" },
+          "primary": { "type": "boolean" }
+        }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "media": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "enum": ["rom", "cd"] } },
+        "requires": { "$ref": "#/$defs/tagList" },
+        "optional": { "$ref": "#/$defs/tagList" },
+        "players": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 1, "maximum": 32 },
+            "max": { "type": "integer", "minimum": 1, "maximum": 32 }
+          }
+        },
+        "video": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "enum": ["ntsc", "pal"] } }
+      }
+    },
+    "tags": { "$ref": "#/$defs/tagList" },
+    "testedOn": { "type": "array", "maxItems": 2, "uniqueItems": true, "items": { "enum": ["hardware", "emulator"] } },
+    "allowBenchmark": { "type": "boolean" },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "iconURL": { "$ref": "#/$defs/optionalURL" },
+        "boxartURL": { "$ref": "#/$defs/optionalURL" },
+        "screenshotURLs": { "type": "array", "maxItems": 12, "uniqueItems": true, "items": { "$ref": "#/$defs/url" } },
+        "videoURL": { "$ref": "#/$defs/optionalURL" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "aiAssisted"],
+      "properties": {
+        "type": { "enum": ["original", "port", "hack", "conversion"] },
+        "portOf": { "type": "string", "maxLength": 200 },
+        "aiAssisted": { "enum": ["none", "some", "substantial", "undisclosed"] },
+        "rightsStatement": { "type": "string", "maxLength": 1000 },
+        "notes": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "releases": { "type": "array", "minItems": 1, "maxItems": 200, "items": { "$ref": "#/$defs/release" } },
+    "addedAt": { "$ref": "#/$defs/date" },
+    "updatedAt": { "$ref": "#/$defs/date" },
+    "submittedBy": { "type": "string", "maxLength": 80 },
+    "issue": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$" },
+    "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "url": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "optionalURL": { "type": "string", "maxLength": 2048, "pattern": "^$|^https://[^\\s\"'<>\\\\]+$" },
+    "platform": { "enum": ["github", "codeberg", "itch", "patreon", "url"] },
+    "tagList": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$" }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "date", "channel", "assets"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$" },
+        "date": { "$ref": "#/$defs/date" },
+        "channel": { "enum": ["stable", "beta", "nightly"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "notesURL": { "$ref": "#/$defs/optionalURL" },
+        "sourceURL": { "$ref": "#/$defs/optionalURL" },
+        "assets": { "type": "array", "minItems": 1, "maxItems": 40, "items": { "$ref": "#/$defs/asset" } }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variant", "format", "downloadURL", "direct", "access"],
+      "properties": {
+        "variant": { "type": "string", "maxLength": 32, "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$" },
+        "label": { "type": "string", "maxLength": 120 },
+        "format": { "type": "string", "maxLength": 16, "pattern": "^[a-z0-9][a-z0-9.]*$" },
+        "platform": { "$ref": "#/$defs/platform" },
+        "downloadURL": { "$ref": "#/$defs/url" },
+        "direct": { "type": "boolean" },
+        "access": { "enum": ["free", "name-your-price", "paid", "patron"] },
+        "fileSize": { "type": "integer", "minimum": 1, "maximum": 4294967296 },
+        "sha256": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$" }
+      },
+      "if": { "properties": { "direct": { "const": true } }, "required": ["direct"] },
+      "then": { "required": ["sha256", "fileSize"] }
+    }
+  }
+}
