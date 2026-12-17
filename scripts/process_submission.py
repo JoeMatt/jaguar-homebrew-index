@@ -21,10 +21,13 @@ import issue_form
 KINDS = ("game", "demo", "utility", "port", "hack", "prototype", "tool")
 STATUSES = ("released", "beta", "wip")
 PROVENANCE = ("original", "port", "hack", "conversion")
+DISTRIBUTION = {"full rom": "full-rom", "patch": "patch"}
+PATCH_FORMATS = frozenset({"bps", "ips", "ups", "xdelta", "vcdiff", "ppf", "aps", "page"})  # same as validate.PATCH_FORMATS
 AI_LEVELS = ("none", "some", "substantial", "undisclosed")
 MEDIA = ("rom", "cd")
 ACCESS = ("free", "name-your-price", "paid", "patron")
-DIRECT_EXT = ("j64", "jag", "rom", "abs", "cof", "bin", "cdi", "cue", "iso", "zip", "7z")
+DIRECT_EXT = ("j64", "jag", "rom", "abs", "cof", "bin", "cdi", "cue", "iso", "zip", "7z",
+              "bps", "ips", "ups", "xdelta", "vcdiff", "ppf", "aps")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ENTRY_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}/[a-z0-9][a-z0-9-]{0,63}$")
@@ -265,6 +268,8 @@ def human_flags(entry: dict, release: dict, publisher: dict, *, new_publisher: b
                 in_scope = False
             if not in_scope:
                 flags.append(f"Out-of-scope download URL (not under a verified account): {issue_form.md(url, 300)}")
+    if entry.get("distribution") == "patch":
+        flags.append(f"Patch for {issue_form.md((entry.get('patchBase') or {}).get('title'))}: check that no asset is a patched or base ROM.")
     prov = entry.get("provenance", {})
     if prov.get("type") in ("port", "hack", "conversion"):
         flags.append(f"Provenance is {issue_form.md(prov.get('type'))} of {issue_form.md(prov.get('portOf'))}: check the rights to the original.")
@@ -290,6 +295,29 @@ def _choice(fields: dict, label: str, allowed: tuple, problems: list[str]) -> st
     if value not in allowed:
         problems.append(f"{label}: pick one of {', '.join(allowed)}.")
     return value
+
+
+def _distribution(fields: dict, problems: list[str]) -> tuple[str, dict | None]:
+    """Distribution dropdown (blank means full ROM) and, for a patch, the base ROM it applies to."""
+    picked = issue_form.one_line(fields.get("Distribution", ""), 40).lower().split(" (", 1)[0].strip()
+    dist = DISTRIBUTION.get(picked or "full rom")
+    if dist is None:
+        problems.append("Distribution: pick Full ROM or Patch.")
+        return "full-rom", None
+    if dist == "full-rom":
+        return dist, None
+    title = issue_form.one_line(fields.get("Base ROM", ""), 120)
+    if not title:
+        problems.append("Base ROM: a patch must name the exact game, region and version it applies to.")
+        return dist, None
+    base = {"title": title}
+    crc = fields.get("Base ROM CRC32", "").strip().lower()
+    if crc:
+        if len(crc) == 8 and all(c in "0123456789abcdef" for c in crc):
+            base["crc32"] = crc
+        else:
+            problems.append("Base ROM CRC32: use 8 hex digits.")
+    return dist, base
 
 
 def _license(fields: dict, problems: list[str]) -> str:
@@ -342,6 +370,7 @@ def _new_entry(fields, issue_number, issue_author, root, deps, approved_by, atte
     kind = _choice(fields, "Kind", KINDS, problems)
     status = _choice(fields, "Status", STATUSES, problems)
     prov_type = _choice(fields, "Provenance", PROVENANCE, problems)
+    distribution, patch_base = _distribution(fields, problems)
     ai = _choice(fields, "AI assistance", AI_LEVELS, problems)
     account = account_from_url(project_url, deps.platform_of)
     if account is None:
@@ -378,6 +407,10 @@ def _new_entry(fields, issue_number, issue_author, root, deps, approved_by, atte
     assets, asset_problems = parse_assets(fields.get("Assets", ""), platform_of=deps.platform_of, sha256_stream=deps.sha256_stream)
     today = common.today()
     release_problems: list[str] = []
+    if distribution == "patch":
+        release_problems += [
+            f"Asset {issue_form.md(a['variant'])}: a patch entry links only patch files (BPS, IPS, UPS, xdelta) or a patcher page, not `.{a['format']}`."
+            for a in assets if a.get("format") not in PATCH_FORMATS]
     release = _release(fields, assets, release_problems)
     if release_problems or not assets:
         return Outcome("needs-info", render(heading, [], [], release_problems + asset_problems,
@@ -400,7 +433,9 @@ def _new_entry(fields, issue_number, issue_author, root, deps, approved_by, atte
         "id": f"{pub_slug}/{slug}", "slug": slug, "publisher": pub_slug, "title": title,
         "summary": issue_form.one_line(fields.get("One-line summary", ""), 200),
         "description": fields.get("Description", "")[:5000],
-        "kind": kind, "status": status, "authors": [publisher.get("displayName") or display],
+        "kind": kind, "status": status, "distribution": distribution,
+        **({"patchBase": patch_base} if patch_base else {}),
+        "authors": [publisher.get("displayName") or display],
         "license": license_id,
         "sourceAvailable": account["platform"] in ("github", "codeberg"),
         "homepageURL": project_url,

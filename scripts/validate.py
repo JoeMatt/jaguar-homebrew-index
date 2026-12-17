@@ -172,6 +172,9 @@ def validate_publisher(pub: dict, *, path: str | Path | None = None, blocklist: 
     return errors
 
 
+PATCH_FORMATS = frozenset({"bps", "ips", "ups", "xdelta", "vcdiff", "ppf", "aps", "page"})
+
+
 def validate_entry(entry: dict, publishers: dict | None = None, *, path: str | Path | None = None,
                    blocklist: dict | None = None) -> list[str]:
     """Errors for one entry. `publishers` (slug -> publisher) enables the publisher-exists check."""
@@ -221,10 +224,31 @@ def validate_entry(entry: dict, publishers: dict | None = None, *, path: str | P
                     errors.append(f"{where}: duplicate (variant, format) ({combo[0]}, {combo[1]}) in release '{version}'")
                 combos.add(combo)
             urls.append((f"{where}.downloadURL", asset.get("downloadURL")))
+    errors += _distribution_errors(entry)
     for where, url in urls:
         bad = _blocked_host(url, block["hosts"])
         if bad:
             errors.append(f"{where}: host '{bad}' is on the blocklist")
+    return errors
+
+
+def _distribution_errors(entry: dict) -> list[str]:
+    """A patch never ships a ROM; a hack of someone else's game is only listed as a patch."""
+    dist = entry.get("distribution", "full-rom")
+    prov = entry.get("provenance") if isinstance(entry.get("provenance"), dict) else {}
+    errors = []
+    if dist == "full-rom":
+        if "patchBase" in entry:
+            errors.append("patchBase: only a patch entry names a base ROM")
+        if prov.get("type") == "hack" or entry.get("kind") == "hack":
+            errors.append("distribution: a hack of another game must be listed as a patch, not a full ROM")
+    elif dist == "patch":
+        for r, rel in enumerate(entry.get("releases") or []):
+            for a, asset in enumerate((rel.get("assets") or []) if isinstance(rel, dict) else []):
+                fmt = asset.get("format") if isinstance(asset, dict) else None
+                if isinstance(fmt, str) and fmt not in PATCH_FORMATS:
+                    errors.append(f"releases[{r}].assets[{a}].format: '{fmt}' is not a patch format "
+                                  f"({', '.join(sorted(PATCH_FORMATS))}); a patch entry never links a ROM")
     return errors
 
 

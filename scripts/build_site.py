@@ -309,6 +309,16 @@ def render_benchmarks(runs: list[dict]) -> str:
 <p class="meta">{esc(BENCH_NOTE)}</p>"""
 
 
+def _distribution_text(entry: dict) -> str:
+    if entry.get("distribution") != "patch":
+        return "Full ROM"
+    base = entry.get("patchBase") or {}
+    detail = ", ".join(x for x in (base.get("region"), base.get("version")) if x)
+    crc = f" (CRC32 {base['crc32']})" if base.get("crc32") else ""
+    return esc(f"Patch for {base.get('title', '')}" + (f" [{detail}]" if detail else "") + crc
+               + ". Bring your own copy of the base ROM.")
+
+
 def render_entry(entry: dict, pub: dict, summary: dict | None = None, runs: list[dict] | None = None) -> str:
     hw = entry.get("hardware") or {}
     prov = entry.get("provenance") or {}
@@ -326,6 +336,7 @@ def render_entry(entry: dict, pub: dict, summary: dict | None = None, runs: list
     kind = prov.get("type", "")
     provenance = _dl([
         ("Origin", esc(kind.capitalize()) + (f' of {esc(prov["portOf"])}' if prov.get("portOf") else "")),
+        ("Distribution", _distribution_text(entry)),
         ("AI assistance", esc(AI.get(prov.get("aiAssisted"), "Not disclosed"))),
         ("Rights statement", esc(prov.get("rightsStatement", ""))),
         ("Notes", esc(prov.get("notes", ""))),
