@@ -154,6 +154,28 @@ body:
       options: [original, port, hack, conversion]
     validations:
       required: true
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: Distribution
+      description: Full ROM if you made the whole game and host the ROM. Patch if it modifies a game you do not own the rights to; then link only the patch file (BPS, IPS, UPS, xdelta) or a web patcher, never a ROM.
+      options: [Full ROM, Patch]
+    validations:
+      required: true
+  - type: input
+    id: base_rom
+    attributes:
+      label: Base ROM
+      description: For a patch, the exact game, region and version it applies to (for example "Checkered Flag (World) v1.0").
+    validations:
+      required: false
+  - type: input
+    id: base_crc
+    attributes:
+      label: Base ROM CRC32
+      description: For a patch, the CRC32 of the unmodified base ROM, if you know it.
+    validations:
+      required: false
   - type: input
     id: port_of
     attributes:

@@ -90,7 +90,7 @@ The workflow (not the script) commits, pushes the branch and opens the PR with `
 
 `scripts/build_catalog.py`, `scripts/build_site.py`, `scripts/generate_feeds.py` (agent C) — write to `dist/`:
 - `catalog.json` {"version":1,"lastUpdated":ISO,"totalEntries":n,"entries":[summary]} and `catalog.min.json`
-  summary = id, slug, publisher, publisherName, publisherVerified(bool), title, summary, kind, status, tags, hardware, license, iconURL,
+  summary = id, slug, publisher, publisherName, publisherVerified(bool), title, summary, kind, status, distribution ("full-rom" or "patch"), tags, hardware, license, iconURL,
   latestRelease {version,date,channel,assets[]}, releaseCount, addedAt, updatedAt, url (HTML page), apiURL
 - `publishers.json`, `api/v1/entries/<publisher>/<slug>.json` (full entry + publisher summary), `api/v1/publishers/<slug>.json` (publisher + its entry summaries)
 - `feed.xml` (RSS 2.0, newest 50 releases, one item per release, enclosure for the first free direct asset), `feed.json` (JSON Feed 1.1),
@@ -109,3 +109,8 @@ The workflow (not the script) commits, pushes the branch and opens the PR with `
   See specs/BENCHMARKS.md. The build copies the runs into `api/v1/entries/...` as `benchmarks` and a one-line
   `benchmark` summary into each catalog entry.
 - `dist/games/index.html` is the one-row-per-game list that leads with the measured frame rate.
+- Entry gains required `distribution`: `full-rom` (the author's own complete ROM or image) or `patch` (a patch file
+  only). A patch entry requires `patchBase` {title, region?, version?, fileName?, crc32?, sha1?, sha256?, notes?} naming
+  the exact base ROM, and every asset format must be a patch format (bps, ips, ups, xdelta, vcdiff, ppf, aps, or `page`
+  for a landing or web patcher page). A hack (`kind` or `provenance.type` = hack) must be a patch. The index never links a base ROM.
+  The catalog summary carries `distribution`.

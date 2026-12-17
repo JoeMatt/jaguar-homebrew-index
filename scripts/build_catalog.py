@@ -145,6 +145,7 @@ def entry_summary(entry: dict, pub: dict, votes: int = 0, runs: list[dict] | Non
         "summary": entry.get("summary", ""),
         "kind": entry.get("kind", ""),
         "status": entry.get("status", ""),
+        "distribution": entry.get("distribution", "full-rom"),
         "tags": entry.get("tags") or [],
         "hardware": entry.get("hardware") or {},
         "license": entry.get("license", ""),

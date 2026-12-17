@@ -41,6 +41,44 @@ class ValidateTests(unittest.TestCase):
         self.assertHasError(errors, "releases[0].assets[0]: missing required property 'sha256'")
         self.assertHasError(errors, "releases[0].assets[0]: missing required property 'fileSize'")
 
+    def make_patch(self):
+        e = copy.deepcopy(self.entry)
+        e.update(kind="hack", distribution="patch", patchBase={"title": "Checkered Flag (World)", "crc32": "0123abcd"})
+        e["provenance"]["type"] = "hack"
+        for rel in e["releases"]:
+            for asset in rel["assets"]:
+                asset["format"] = "bps"
+        return e
+
+    def test_distribution_is_required(self):
+        del self.entry["distribution"]
+        self.assertHasError(self.entry_errors(self.entry), "missing required property 'distribution'")
+
+    def test_patch_entry_is_valid(self):
+        self.assertEqual(self.entry_errors(self.make_patch()), [])
+
+    def test_patch_needs_base_rom(self):
+        e = self.make_patch()
+        del e["patchBase"]
+        self.assertHasError(self.entry_errors(e), "missing required property 'patchBase'")
+
+    def test_patch_never_links_a_rom(self):
+        e = self.make_patch()
+        e["releases"][0]["assets"][0]["format"] = "j64"
+        self.assertHasError(self.entry_errors(e), "'j64' is not a patch format")
+
+    def test_hack_cannot_be_a_full_rom(self):
+        e = self.make_patch()
+        e["distribution"] = "full-rom"
+        errors = self.entry_errors(e)
+        self.assertHasError(errors, "must be listed as a patch")
+        self.assertHasError(errors, "only a patch entry names a base ROM")
+
+    def test_bad_base_rom_checksum(self):
+        e = self.make_patch()
+        e["patchBase"]["crc32"] = "XYZ"
+        self.assertTrue(any(err.startswith("patchBase.crc32") for err in self.entry_errors(e)), self.entry_errors(e))
+
     def test_landing_page_asset_needs_no_checksum(self):
         self.assertNotIn("sha256", self.entry["releases"][0]["assets"][2])
         self.assertEqual(self.entry_errors(self.entry), [])

@@ -182,6 +182,30 @@ class SubmissionTests(unittest.TestCase):
             entry = self.load(f"entries/jane-coder/game-{n}.json")
             self.assertEqual((entry["license"], entry["testedOn"], entry["allowBenchmark"]), (want, want_tested, True))
 
+    def test_patch_submission_is_mapped(self):
+        self.assertEqual(self.load_after_new()["distribution"], "full-rom")
+        text = body(Title="Flag EVO", Kind="hack", Provenance="hack", Distribution="Patch",
+                    **{"Base ROM": "Checkered Flag (World)", "Base ROM CRC32": "0123ABCD", "Port of": "Checkered Flag (Atari)",
+                       "Assets": "patch | BPS patch | https://github.com/janecoder/flag-evo/releases/download/v1/flag-evo.bps | " + SHA})
+        out = self.run_new(text)
+        self.assertEqual(out.status, "ok", out.report)
+        entry = self.load("entries/jane-coder/flag-evo.json")
+        self.assertEqual((entry["distribution"], entry["patchBase"]), ("patch", {"title": "Checkered Flag (World)", "crc32": "0123abcd"}))
+        self.assertIn("Patch for", out.report)
+
+    def test_patch_needs_base_rom_and_patch_format(self):
+        out = self.run_new(body(Title="No Base", Distribution="Patch"))
+        self.assertEqual(out.status, "needs-info")
+        self.assertIn("Base ROM", out.report)
+        out = self.run_new(body(Title="Rom Patch", Kind="hack", Provenance="hack", Distribution="Patch",
+                                **{"Base ROM": "Some Game (World)"}))
+        self.assertNotEqual(out.status, "ok")
+        self.assertIn("a patch entry links only patch files", out.report)
+
+    def load_after_new(self):
+        self.assertEqual(self.run_new().status, "ok")
+        return self.load("entries/jane-coder/star-raid.json")
+
     def test_content_rules_and_other_licence_need_info(self):
         out = self.run_new(body(License="Other", **{
             "Tested on": "On the moon",
