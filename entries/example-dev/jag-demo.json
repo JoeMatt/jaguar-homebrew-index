@@ -7,7 +7,6 @@
   "description": "A made-up demo used as a fixture. It has two releases; the newest ships NTSC and PAL cartridge ROMs from GitHub Releases plus a pay-what-you-want CD image that lives on itch.io.",
   "kind": "demo",
   "status": "released",
-  "distribution": "full-rom",
   "authors": ["Example Dev"],
   "license": "MIT",
   "sourceAvailable": true,

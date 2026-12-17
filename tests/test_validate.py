@@ -50,9 +50,11 @@ class ValidateTests(unittest.TestCase):
                 asset["format"] = "bps"
         return e
 
-    def test_distribution_is_required(self):
-        del self.entry["distribution"]
-        self.assertHasError(self.entry_errors(self.entry), "missing required property 'distribution'")
+    def test_distribution_defaults_to_full_rom(self):
+        self.assertNotIn("distribution", self.entry)
+        e = self.make_patch()
+        del e["distribution"]
+        self.assertHasError(self.entry_errors(e), "must be listed as a patch")
 
     def test_patch_entry_is_valid(self):
         self.assertEqual(self.entry_errors(self.make_patch()), [])

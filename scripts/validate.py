@@ -234,7 +234,7 @@ def validate_entry(entry: dict, publishers: dict | None = None, *, path: str | P
 
 def _distribution_errors(entry: dict) -> list[str]:
     """A patch never ships a ROM; a hack of someone else's game is only listed as a patch."""
-    dist = entry.get("distribution")
+    dist = entry.get("distribution", "full-rom")
     prov = entry.get("provenance") if isinstance(entry.get("provenance"), dict) else {}
     errors = []
     if dist == "full-rom":

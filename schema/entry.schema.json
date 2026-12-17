@@ -4,7 +4,7 @@
   "title": "Jaguar Homebrew Index entry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "slug", "publisher", "title", "summary", "kind", "status", "distribution", "releases", "addedAt", "updatedAt"],
+  "required": ["id", "slug", "publisher", "title", "summary", "kind", "status", "releases", "addedAt", "updatedAt"],
   "if": { "properties": { "distribution": { "const": "patch" } }, "required": ["distribution"] },
   "then": { "required": ["patchBase"] },
   "properties": {
@@ -17,7 +17,7 @@
     "kind": { "enum": ["game", "demo", "utility", "port", "hack", "prototype", "tool"] },
     "status": { "enum": ["released", "beta", "wip", "abandoned"] },
     "distribution": {
-      "description": "full-rom: the author's own complete ROM or image. patch: a patch file only, applied to a base ROM the player owns; the index never links a base ROM.",
+      "description": "Defaults to full-rom. full-rom: the author's own complete ROM or image. patch: a patch file only, applied to a base ROM the player owns; the index never links a base ROM.",
       "enum": ["full-rom", "patch"]
     },
     "patchBase": {
