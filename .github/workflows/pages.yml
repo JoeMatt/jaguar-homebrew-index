@@ -1,0 +1,70 @@
+name: GitHub Pages
+
+# Stopgap host for jaguarhomebrew.org until Cloudflare Pages is set up (see deploy.yml).
+# Builds the static site and publishes it two ways, so it works whichever Pages source the
+# repository settings use: the gh-pages branch, or "GitHub Actions".
+# Once Cloudflare serves the domain, delete this file and turn Pages off in the settings.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+env:
+  SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://jaguarhomebrew.org' }}
+  PAGES_DOMAIN: jaguarhomebrew.org
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build site
+        run: |
+          bash scripts/build.sh
+          echo "$PAGES_DOMAIN" > dist/CNAME
+          touch dist/.nojekyll
+
+      - name: Publish to the gh-pages branch
+        run: |
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish site from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    # Only takes effect when the Pages source is "GitHub Actions"; with a branch source the
+    # gh-pages push above is what serves the site, so a failure here is not fatal.
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
