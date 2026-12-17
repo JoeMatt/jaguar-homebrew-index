@@ -4,7 +4,10 @@
   "bio": "Placeholder publisher that shows the file format. Delete before launch.",
   "avatarURL": "",
   "links": [
-    { "label": "Website", "url": "https://example.com" }
+    {
+      "label": "Website",
+      "url": "https://example.com"
+    }
   ],
   "accounts": [
     {
@@ -17,9 +20,9 @@
         "token": "jhi-verify-1",
         "issue": 1,
         "verifiedAt": "2026-12-15",
-        "lastCheckedAt": "2026-12-15",
+        "lastCheckedAt": "2026-12-17",
         "status": "verified",
-        "failCount": 0
+        "failCount": 1
       }
     },
     {
@@ -32,9 +35,9 @@
         "token": "jhi-verify-1",
         "issue": 1,
         "verifiedAt": "2026-12-15",
-        "lastCheckedAt": "2026-12-15",
+        "lastCheckedAt": "2026-12-17",
         "status": "verified",
-        "failCount": 0
+        "failCount": 1
       }
     }
   ],

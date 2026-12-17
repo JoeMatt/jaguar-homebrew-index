@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-17T06:07:40Z",
+  "entries": {
+    "example-dev/jag-demo": [
+      {
+        "path": "releases[0].assets[0].downloadURL",
+        "level": "error",
+        "message": "not reachable: HTTP 404"
+      },
+      {
+        "path": "releases[0].assets[1].downloadURL",
+        "level": "error",
+        "message": "not reachable: HTTP 404"
+      },
+      {
+        "path": "releases[0].assets[2].downloadURL",
+        "level": "error",
+        "message": "not reachable: HTTP 404"
+      },
+      {
+        "path": "releases[1].assets[0].downloadURL",
+        "level": "error",
+        "message": "not reachable: HTTP 404"
+      },
+      {
+        "path": "homepageURL",
+        "level": "warning",
+        "message": "not reachable: HTTP 404"
+      },
+      {
+        "path": "sources[0].url",
+        "level": "warning",
+        "message": "not reachable: HTTP 404"
+      },
+      {
+        "path": "sources[1].url",
+        "level": "warning",
+        "message": "not reachable: HTTP 404"
+      }
+    ],
+    "matmook/do-the-same": [],
+    "toarnold/jag2048": []
+  },
+  "proofs": {
+    "example-dev:github:example-dev": {
+      "ok": false,
+      "detail": "The file `.jaguar-homebrew-index` was not found at https://raw.githubusercontent.com/example-dev/jag-demo/HEAD/.jaguar-homebrew-index. Add it with the text `jhi-verify-1` and try again."
+    },
+    "example-dev:itch:example-dev": {
+      "ok": false,
+      "detail": "The itch.io page at https://example-dev.itch.io/jag-demo returned HTTP 429; a maintainer can check it by hand."
+    }
+  }
+}
