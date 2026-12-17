@@ -1,4 +1,4 @@
-name: Deploy site
+name: Deploy to Cloudflare (skipped until set up)
 
 # Rebuilds the static site and feeds from the merged data and publishes dist/ to Cloudflare Pages.
 # Needs: vars.SITE_URL, vars.CF_PAGES_PROJECT, secrets.CLOUDFLARE_API_TOKEN, secrets.CLOUDFLARE_ACCOUNT_ID.
