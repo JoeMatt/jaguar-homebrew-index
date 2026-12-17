@@ -1,0 +1,73 @@
+{
+  "id": "toarnold/jag2048",
+  "slug": "jag2048",
+  "publisher": "toarnold",
+  "title": "2048",
+  "summary": "2048 puzzle for the Jaguar by toarnold, source on GitHub under MIT.",
+  "kind": "game",
+  "status": "released",
+  "distribution": "full-rom",
+  "authors": [
+    "toarnold"
+  ],
+  "license": "MIT",
+  "sourceAvailable": true,
+  "homepageURL": "https://github.com/toarnold/jag2048",
+  "sources": [
+    {
+      "platform": "github",
+      "url": "https://github.com/toarnold/jag2048",
+      "primary": true
+    }
+  ],
+  "provenance": {
+    "type": "original",
+    "aiAssisted": "undisclosed",
+    "rightsStatement": "Seeded by the index maintainer from the public repository; not yet confirmed by the author.",
+    "notes": ""
+  },
+  "releases": [
+    {
+      "version": "source",
+      "date": "2026-12-17",
+      "channel": "stable",
+      "assets": [
+        {
+          "variant": "source",
+          "label": "Source and builds on GitHub",
+          "format": "page",
+          "platform": "github",
+          "downloadURL": "https://github.com/toarnold/jag2048",
+          "direct": false,
+          "access": "free"
+        }
+      ]
+    }
+  ],
+  "addedAt": "2026-12-17",
+  "updatedAt": "2026-12-17",
+  "url": "https://jaguarhomebrew.org/entries/toarnold/jag2048/",
+  "apiURL": "https://jaguarhomebrew.org/api/v1/entries/toarnold/jag2048.json",
+  "votes": 0,
+  "benchmarks": [],
+  "publisherInfo": {
+    "slug": "toarnold",
+    "displayName": "toarnold",
+    "bio": "Added by the index maintainer from public sources. Not yet claimed by the author; use the Claim a publisher profile form to take it over.",
+    "avatarURL": "",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/toarnold"
+      }
+    ],
+    "verified": false,
+    "accounts": [],
+    "entryCount": 1,
+    "addedAt": "2026-12-17",
+    "url": "https://jaguarhomebrew.org/publishers/toarnold/",
+    "apiURL": "https://jaguarhomebrew.org/api/v1/publishers/toarnold.json",
+    "feedURL": "https://jaguarhomebrew.org/publishers/toarnold/feed.xml",
+    "jsonFeedURL": "https://jaguarhomebrew.org/publishers/toarnold/feed.json"
+  }
+}

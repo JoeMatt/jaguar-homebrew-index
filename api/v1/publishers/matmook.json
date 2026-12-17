@@ -1,0 +1,63 @@
+{
+  "slug": "matmook",
+  "displayName": "Matmook",
+  "bio": "Added by the index maintainer from public sources. Not yet claimed by the author; use the Claim a publisher profile form to take it over.",
+  "avatarURL": "",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Matmook"
+    }
+  ],
+  "verified": false,
+  "accounts": [],
+  "entryCount": 1,
+  "addedAt": "2026-12-17",
+  "url": "https://jaguarhomebrew.org/publishers/matmook/",
+  "apiURL": "https://jaguarhomebrew.org/api/v1/publishers/matmook.json",
+  "feedURL": "https://jaguarhomebrew.org/publishers/matmook/feed.xml",
+  "jsonFeedURL": "https://jaguarhomebrew.org/publishers/matmook/feed.json",
+  "entries": [
+    {
+      "id": "matmook/do-the-same",
+      "slug": "do-the-same",
+      "publisher": "matmook",
+      "publisherName": "Matmook",
+      "publisherVerified": false,
+      "title": "Do The Same",
+      "summary": "Original Jaguar game by Matmook, source on GitHub under LGPL-3.0.",
+      "kind": "game",
+      "status": "released",
+      "distribution": "full-rom",
+      "tags": [],
+      "hardware": {},
+      "license": "LGPL-3.0",
+      "iconURL": "",
+      "latestRelease": {
+        "version": "source",
+        "date": "2026-12-17",
+        "channel": "stable",
+        "assets": [
+          {
+            "variant": "source",
+            "label": "Source and builds on GitHub",
+            "format": "page",
+            "platform": "github",
+            "downloadURL": "https://github.com/Matmook/dothesame-jaguar",
+            "direct": false,
+            "access": "free"
+          }
+        ]
+      },
+      "releaseCount": 1,
+      "votes": 0,
+      "issue": null,
+      "testedOn": [],
+      "benchmark": null,
+      "addedAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
+      "url": "https://jaguarhomebrew.org/entries/matmook/do-the-same/",
+      "apiURL": "https://jaguarhomebrew.org/api/v1/entries/matmook/do-the-same.json"
+    }
+  ]
+}

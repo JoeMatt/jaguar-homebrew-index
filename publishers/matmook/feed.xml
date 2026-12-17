@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Matmook on Jaguar Homebrew Index</title>
+    <link>https://jaguarhomebrew.org/publishers/matmook/</link>
+    <description>Jaguar homebrew releases published by Matmook.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://jaguarhomebrew.org/publishers/matmook/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Do The Same source</title>
+      <link>https://jaguarhomebrew.org/entries/matmook/do-the-same/#release-source</link>
+      <guid isPermaLink="false">matmook/do-the-same@source</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;p&gt;Original Jaguar game by Matmook, source on GitHub under LGPL-3.0.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Source and builds on GitHub (source, page, free, on the publisher&amp;#x27;s page)&lt;/li&gt;&lt;/ul&gt;</description>
+      <category>game</category>
+    </item>
+  </channel>
+</rss>

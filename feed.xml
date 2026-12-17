@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Jaguar Homebrew Index</title>
+    <link>https://jaguarhomebrew.org/</link>
+    <description>New and updated self-hosted Atari Jaguar homebrew releases. The index hosts no files; it links to each publisher's own downloads.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://jaguarhomebrew.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Do The Same source</title>
+      <link>https://jaguarhomebrew.org/entries/matmook/do-the-same/#release-source</link>
+      <guid isPermaLink="false">matmook/do-the-same@source</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;p&gt;Original Jaguar game by Matmook, source on GitHub under LGPL-3.0.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Source and builds on GitHub (source, page, free, on the publisher&amp;#x27;s page)&lt;/li&gt;&lt;/ul&gt;</description>
+      <category>game</category>
+    </item>
+    <item>
+      <title>2048 source</title>
+      <link>https://jaguarhomebrew.org/entries/toarnold/jag2048/#release-source</link>
+      <guid isPermaLink="false">toarnold/jag2048@source</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;p&gt;2048 puzzle for the Jaguar by toarnold, source on GitHub under MIT.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Source and builds on GitHub (source, page, free, on the publisher&amp;#x27;s page)&lt;/li&gt;&lt;/ul&gt;</description>
+      <category>game</category>
+    </item>
+  </channel>
+</rss>

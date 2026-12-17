@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-12-17T07:01:42Z",
+  "totalPublishers": 2,
+  "publishers": [
+    {
+      "slug": "matmook",
+      "displayName": "Matmook",
+      "bio": "Added by the index maintainer from public sources. Not yet claimed by the author; use the Claim a publisher profile form to take it over.",
+      "avatarURL": "",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Matmook"
+        }
+      ],
+      "verified": false,
+      "accounts": [],
+      "entryCount": 1,
+      "addedAt": "2026-12-17",
+      "url": "https://jaguarhomebrew.org/publishers/matmook/",
+      "apiURL": "https://jaguarhomebrew.org/api/v1/publishers/matmook.json",
+      "feedURL": "https://jaguarhomebrew.org/publishers/matmook/feed.xml",
+      "jsonFeedURL": "https://jaguarhomebrew.org/publishers/matmook/feed.json"
+    },
+    {
+      "slug": "toarnold",
+      "displayName": "toarnold",
+      "bio": "Added by the index maintainer from public sources. Not yet claimed by the author; use the Claim a publisher profile form to take it over.",
+      "avatarURL": "",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/toarnold"
+        }
+      ],
+      "verified": false,
+      "accounts": [],
+      "entryCount": 1,
+      "addedAt": "2026-12-17",
+      "url": "https://jaguarhomebrew.org/publishers/toarnold/",
+      "apiURL": "https://jaguarhomebrew.org/api/v1/publishers/toarnold.json",
+      "feedURL": "https://jaguarhomebrew.org/publishers/toarnold/feed.xml",
+      "jsonFeedURL": "https://jaguarhomebrew.org/publishers/toarnold/feed.json"
+    }
+  ]
+}

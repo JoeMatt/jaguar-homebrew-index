@@ -1,0 +1,45 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "toarnold on Jaguar Homebrew Index",
+  "home_page_url": "https://jaguarhomebrew.org/publishers/toarnold/",
+  "feed_url": "https://jaguarhomebrew.org/publishers/toarnold/feed.json",
+  "description": "Jaguar homebrew releases published by toarnold.",
+  "language": "en",
+  "items": [
+    {
+      "id": "toarnold/jag2048@source",
+      "url": "https://jaguarhomebrew.org/entries/toarnold/jag2048/#release-source",
+      "title": "2048 source",
+      "content_text": "2048 puzzle for the Jaguar by toarnold, source on GitHub under MIT.\n- Source and builds on GitHub (source, page, free, on the publisher's page)",
+      "summary": "2048 puzzle for the Jaguar by toarnold, source on GitHub under MIT.",
+      "authors": [
+        {
+          "name": "toarnold",
+          "url": "https://jaguarhomebrew.org/publishers/toarnold/"
+        }
+      ],
+      "tags": [],
+      "attachments": [],
+      "_jaguar": {
+        "entryId": "toarnold/jag2048",
+        "version": "source",
+        "channel": "stable",
+        "kind": "game",
+        "hardware": {},
+        "apiURL": "https://jaguarhomebrew.org/api/v1/entries/toarnold/jag2048.json",
+        "assets": [
+          {
+            "variant": "source",
+            "label": "Source and builds on GitHub",
+            "format": "page",
+            "platform": "github",
+            "downloadURL": "https://github.com/toarnold/jag2048",
+            "direct": false,
+            "access": "free"
+          }
+        ]
+      },
+      "date_published": "2026-12-17T00:00:00Z"
+    }
+  ]
+}

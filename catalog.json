@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-12-17T07:01:42Z",
+  "totalEntries": 2,
+  "entries": [
+    {
+      "id": "matmook/do-the-same",
+      "slug": "do-the-same",
+      "publisher": "matmook",
+      "publisherName": "Matmook",
+      "publisherVerified": false,
+      "title": "Do The Same",
+      "summary": "Original Jaguar game by Matmook, source on GitHub under LGPL-3.0.",
+      "kind": "game",
+      "status": "released",
+      "distribution": "full-rom",
+      "tags": [],
+      "hardware": {},
+      "license": "LGPL-3.0",
+      "iconURL": "",
+      "latestRelease": {
+        "version": "source",
+        "date": "2026-12-17",
+        "channel": "stable",
+        "assets": [
+          {
+            "variant": "source",
+            "label": "Source and builds on GitHub",
+            "format": "page",
+            "platform": "github",
+            "downloadURL": "https://github.com/Matmook/dothesame-jaguar",
+            "direct": false,
+            "access": "free"
+          }
+        ]
+      },
+      "releaseCount": 1,
+      "votes": 0,
+      "issue": null,
+      "testedOn": [],
+      "benchmark": null,
+      "addedAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
+      "url": "https://jaguarhomebrew.org/entries/matmook/do-the-same/",
+      "apiURL": "https://jaguarhomebrew.org/api/v1/entries/matmook/do-the-same.json"
+    },
+    {
+      "id": "toarnold/jag2048",
+      "slug": "jag2048",
+      "publisher": "toarnold",
+      "publisherName": "toarnold",
+      "publisherVerified": false,
+      "title": "2048",
+      "summary": "2048 puzzle for the Jaguar by toarnold, source on GitHub under MIT.",
+      "kind": "game",
+      "status": "released",
+      "distribution": "full-rom",
+      "tags": [],
+      "hardware": {},
+      "license": "MIT",
+      "iconURL": "",
+      "latestRelease": {
+        "version": "source",
+        "date": "2026-12-17",
+        "channel": "stable",
+        "assets": [
+          {
+            "variant": "source",
+            "label": "Source and builds on GitHub",
+            "format": "page",
+            "platform": "github",
+            "downloadURL": "https://github.com/toarnold/jag2048",
+            "direct": false,
+            "access": "free"
+          }
+        ]
+      },
+      "releaseCount": 1,
+      "votes": 0,
+      "issue": null,
+      "testedOn": [],
+      "benchmark": null,
+      "addedAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
+      "url": "https://jaguarhomebrew.org/entries/toarnold/jag2048/",
+      "apiURL": "https://jaguarhomebrew.org/api/v1/entries/toarnold/jag2048.json"
+    }
+  ]
+}

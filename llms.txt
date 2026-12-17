@@ -1,0 +1,26 @@
+# Jaguar Homebrew Index
+
+> An index of self-hosted Atari Jaguar homebrew. It stores links and SHA-256 checksums only and hosts no game files; every download points at the publisher's own page or release file.
+
+## Machine-readable data
+
+- [Catalog](https://jaguarhomebrew.org/catalog.json): every entry with its latest release and assets
+- [Catalog, minified](https://jaguarhomebrew.org/catalog.min.json)
+- [Publishers](https://jaguarhomebrew.org/publishers.json)
+- Entry detail: https://jaguarhomebrew.org/api/v1/entries/<publisher>/<slug>.json
+- Publisher detail: https://jaguarhomebrew.org/api/v1/publishers/<slug>.json
+- [RSS feed](https://jaguarhomebrew.org/feed.xml) and [JSON Feed](https://jaguarhomebrew.org/feed.json): newest 50 releases
+- Per publisher: https://jaguarhomebrew.org/publishers/<slug>/feed.xml and feed.json
+- [Games list](https://jaguarhomebrew.org/games/): one row per entry with measured frame rate, bottleneck and votes
+
+## Fields worth knowing
+
+- `votes` (catalog and entry detail): thumbs-up reactions on the entry's submission issue, refreshed nightly; 0 when none
+- `benchmark` (catalog): newest run as gameFps (average, or null), bottleneck (m68k, gpu, dsp, blitter, op, or null), measuredAt, source, sample; null when the entry has never been measured
+- `benchmarks` (entry detail): every run with frame times and bus share per chip. Numbers come from an emulator, not a console, and runs with `sample: true` are placeholders
+- `testedOn`: hardware, emulator, both, or empty when not tested yet
+
+## Entries
+
+- [Do The Same](https://jaguarhomebrew.org/entries/matmook/do-the-same/): Original Jaguar game by Matmook, source on GitHub under LGPL-3.0. (game, by Matmook)
+- [2048](https://jaguarhomebrew.org/entries/toarnold/jag2048/): 2048 puzzle for the Jaguar by toarnold, source on GitHub under MIT. (game, by toarnold)

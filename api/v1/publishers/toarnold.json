@@ -1,0 +1,63 @@
+{
+  "slug": "toarnold",
+  "displayName": "toarnold",
+  "bio": "Added by the index maintainer from public sources. Not yet claimed by the author; use the Claim a publisher profile form to take it over.",
+  "avatarURL": "",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/toarnold"
+    }
+  ],
+  "verified": false,
+  "accounts": [],
+  "entryCount": 1,
+  "addedAt": "2026-12-17",
+  "url": "https://jaguarhomebrew.org/publishers/toarnold/",
+  "apiURL": "https://jaguarhomebrew.org/api/v1/publishers/toarnold.json",
+  "feedURL": "https://jaguarhomebrew.org/publishers/toarnold/feed.xml",
+  "jsonFeedURL": "https://jaguarhomebrew.org/publishers/toarnold/feed.json",
+  "entries": [
+    {
+      "id": "toarnold/jag2048",
+      "slug": "jag2048",
+      "publisher": "toarnold",
+      "publisherName": "toarnold",
+      "publisherVerified": false,
+      "title": "2048",
+      "summary": "2048 puzzle for the Jaguar by toarnold, source on GitHub under MIT.",
+      "kind": "game",
+      "status": "released",
+      "distribution": "full-rom",
+      "tags": [],
+      "hardware": {},
+      "license": "MIT",
+      "iconURL": "",
+      "latestRelease": {
+        "version": "source",
+        "date": "2026-12-17",
+        "channel": "stable",
+        "assets": [
+          {
+            "variant": "source",
+            "label": "Source and builds on GitHub",
+            "format": "page",
+            "platform": "github",
+            "downloadURL": "https://github.com/toarnold/jag2048",
+            "direct": false,
+            "access": "free"
+          }
+        ]
+      },
+      "releaseCount": 1,
+      "votes": 0,
+      "issue": null,
+      "testedOn": [],
+      "benchmark": null,
+      "addedAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
+      "url": "https://jaguarhomebrew.org/entries/toarnold/jag2048/",
+      "apiURL": "https://jaguarhomebrew.org/api/v1/entries/toarnold/jag2048.json"
+    }
+  ]
+}
