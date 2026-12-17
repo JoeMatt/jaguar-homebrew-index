@@ -35,6 +35,9 @@ jobs:
 
       - name: Build site
         run: |
+          # The example-dev files are test fixtures, not real homebrew; keep them off the live site.
+          # This only changes the build checkout; the files stay in the repo for the tests.
+          rm -rf publishers/example-dev.json entries/example-dev benchmarks/example-dev
           bash scripts/build.sh
           echo "$PAGES_DOMAIN" > dist/CNAME
           touch dist/.nojekyll
